@@ -28,11 +28,18 @@ make -C 4-gemm clean >/dev/null
 make -C 3-ger sm="$SM"
 make -C 4-gemm sm="$SM"
 
-run() {  # run <log name> <program> [arguments...]; keeps going if one case fails
-    local log="$OUT/$1"; shift
+passes=0
+run() {
+    local log="$OUT/$1"
+    shift
     echo "== $* -> $log"
+    # pipefail catches errors from the executable and tee, including cleanup errors.
     if ! "$@" 2>&1 | tee "$log"; then
-        echo "!! $* exited with an error (see $log)"
+        echo "!! $* exited with an error (see $log)" >&2
+    elif grep -qx 'TEST PASS' "$log" && ! grep -q '^TEST FAIL' "$log"; then
+        passes=$((passes + 1))
+    else
+        echo "!! $* did not produce a clean pass (see $log)" >&2
     fi
 }
 
@@ -45,7 +52,6 @@ run gemm_n17.txt     ./4-gemm/gemm 17 8
 run gemm_n32.txt     ./4-gemm/gemm 32 8
 
 echo
-grep -H '^TEST ' "$OUT"/ger_*.txt "$OUT"/gemm_*.txt || true
-passes=$( (grep -l '^TEST PASS' "$OUT"/ger_*.txt "$OUT"/gemm_*.txt || true) | wc -l)
+# Count only the seven commands above, even if older logs remain in rerun/.
 echo "$passes of 7 runs reported TEST PASS"
 [ "$passes" -eq 7 ]

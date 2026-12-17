@@ -1,4 +1,4 @@
-# Python environment for HW1 and HW2 (Python 3.12 recommended; 3.11 to 3.13 should work).
+# HW1 and HW2: use Python 3.12. The pinned SciPy release requires Python >=3.12.
 # scikit-learn 1.8.0 is the version printed by both original notebook runs.
 # pandas stays below 3.0: the saved outputs show pandas 2.x behaviour (text columns print as "object").
 # The other pins are a set we installed together in a clean Python 3.12.13 environment

@@ -55,7 +55,7 @@ All commands below are run from the repository root unless a step says otherwise
 
 ## Python setup (HW1 and HW2)
 
-Python 3.12 is recommended (the original runs printed Python 3.12.16 and scikit-learn 1.8.0). Python 3.11–3.13 should also work.
+Use **Python 3.12** for the HW1 and HW2 environment. The archived notebooks record Python 3.12.16 and scikit-learn 1.8.0. The pinned SciPy 1.18.1 requires Python 3.12 or newer. The standalone archive check above only needs Python 3.9 or newer.
 
 **Windows PowerShell**
 
@@ -309,7 +309,7 @@ From a working-copy folder, using the project environment. The notebook runs in 
 | Problem | Fix |
 |---|---|
 | `py` is not recognised | Install Python 3.12 from python.org (tick "Add python.exe to PATH") or use `python` instead of `py -3.12`. |
-| `pip install` fails building a package | Upgrade pip first; use Python 3.11–3.13, which have ready-made wheels for every pinned package. |
+| `pip install` fails building a package | Check the virtual environment’s Python version. Recreate it with Python 3.12 if needed, upgrade pip and install `requirements.txt` again. |
 | HW1/HW2 stop at `urlopen` | Download the UCI archive manually and place it as `beijing-uci.zip` next to the notebook. |
 | `ValueError: Expected 12 original station CSVs` | The ZIP is not the UCI dataset 501 archive, or it is incomplete. Download it again. |
 | HW2 runs out of memory | Close other programs. 8 GB RAM is enough for one notebook at a time. |

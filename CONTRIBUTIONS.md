@@ -1,15 +1,21 @@
 # Contributions
 
-This page records what our team did, what the organizers supplied, and how AI assistance was used. It is written to be checked: each item links to the file or notebook cell where the work can be seen.
+**[Hamza Raza Khan](https://github.com/hamzakhanpvt) and [Hunain Kaisar](https://github.com/Altair098)** worked together as Kernel Knights, Team 1063, on HW1–HW4.
 
 ## Team
 
-| Member | Role in this project |
-|---|---|
-| **Hamza Raza Khan** | Worked through the four homeworks set in Sessions 1–4 (HW1–HW4). Coordinated the team's files and the submitted report. For HW4, obtained a GPU allocation on the university Slurm cluster from Windows PowerShell over SSH, compiled both CUDA programs, ran the default and boundary tests, and saved the terminal output and GPU information that make up [`HW4/gpu-results/`](HW4/gpu-results/). Prepared this repository. |
-| **Hunain Kaisar** | Worked on the homeworks together with Hamza throughout the hackathon as a member of Team 1063. |
+We credit the four assignments jointly. We kept a shared set of notebooks, source files and results. The table links each part of our work to the evidence a reviewer can inspect.
 
-Both members received participation certificates for HaT @ AKT26 (not published here). We worked on the homeworks together and did not keep a per-person log of individual cells or decisions, so the records below describe the team's work as a whole.
+| Shared work by Hamza and Hunain | Decision or comparison | Evidence |
+|---|---|---|
+| HW1 · Data quality | We corrected the station clock before removing duplicates, then compared both models on the same 97,979 observations. | [Audit and impact plots](RESULTS.md#hw1--data-cleaning) |
+| HW2 · Model evaluation | We compared models on the same chronological folds and weighted a missed unhealthy hour five times as heavily as a false alarm. | [Model scores and alert evaluation](RESULTS.md#hw2--ai-methods) |
+| HW3 · Numerical performance | We compared loop, tiled and vendor implementations across matrix sizes and precisions, checking backward error alongside runtime. | [56 benchmark records](HW3/bench_team1063.csv) |
+| HW4 · GPU implementation | We compared the rank-1 update and batched matrix multiplication against CPU and cuBLAS references. | [Kernel changes](docs/evidence/) and [seven test logs](HW4/gpu-results/) |
+
+Hamza also coordinated the submission and prepared the repository. He obtained the Slurm allocation, compiled both CUDA programs for the RTX 3090, ran the two default cases and five boundary tests, and collected the [GPU information](HW4/gpu-results/gpu_info.txt) and logs.
+
+The original records track work by assignment and team. The [cell map](docs/notebook-cell-map.md) identifies the instructor material and the cells completed for our submission.
 
 ## What we did, per homework
 
@@ -67,7 +73,7 @@ The [notebook cell map](docs/notebook-cell-map.md) lists the origin of every cod
 
 We used AI assistants, and want to be exact about how:
 
-- **During the hackathon (ChatGPT).** The code in our notebook cells and CUDA kernels, the written interpretations in the notebooks, and our earlier two-page report were drafted with an AI assistant as we worked through each assignment. We guided the work, reviewed the outputs and are responsible for what we submitted.
+- **Assignment preparation (ChatGPT).** We used ChatGPT to draft notebook code, CUDA kernels, interpretations and the original report. We guided the work and reviewed the outputs. The archived runs and report were prepared in December 2026 after the hackathon.
 - **Where things ran.** HW1, HW2 and HW3 were executed in the AI assistant's cloud computing environment (for HW3: an Intel Xeon Platinum 8573C machine; see [HW3/README.md](HW3/README.md#how-this-notebook-was-run)). HW4 was compiled and run by Hamza on the university's GPU cluster, and its logs come directly from that terminal session.
 - **This repository (Claude).** The README, RESULTS, REPRODUCE and CONTRIBUTIONS pages, the scripts in `scripts/`, and `HW4/run_tests.sh` / `hw4_rerun.sbatch` were prepared with an AI assistant after the hackathon, to document and verify the work. The archived notebooks, data export, benchmark exports and GPU logs were **not** changed (see `SHA256SUMS`).
 

@@ -1,21 +1,24 @@
 # Kernel Knights · Team 1063 · Al-Khawarizmi Tour 2026 Hackathon (HPC & AI)
 
-This repository holds our implementations, results and run instructions for the four homework challenges of the **HaT @ AKT26** online hackathon (Al-Khawarizmi Tour 2026, 3 October to 7 November 2026). Sessions 1–2 covered machine learning for air-quality data; Sessions 3–4 covered high-performance linear algebra and GPU programming. Team members: **Hamza Raza Khan** and **Hunain Kaisar** ([who did what](CONTRIBUTIONS.md)).
+**[Hamza Raza Khan](https://github.com/hamzakhanpvt) and [Hunain Kaisar](https://github.com/Altair098)**  
+[Team contributions and evidence](CONTRIBUTIONS.md) · [Results and figures](RESULTS.md) · [Reproduction manual](REPRODUCE.md)
+
+We worked together as Kernel Knights on the four challenges of the Al-Khawarizmi Tour 2026 online hackathon. We used Beijing air-quality data to investigate how cleaning affects predictions, then benchmarked matrix computations on CPUs and an NVIDIA GPU.
 
 | | Challenge | Our implementation | Headline result | Evidence |
 |---|---|---|---|---|
 | [HW1](HW1/) | Air-quality data cleaning (Python) | Audit and repair of a corrupted 12-station merge; imputation study; leak-free time-series CV | Cleaning cut final-year RMSE from 37.275 to **36.987 µg/m³** on the same 97,979 hours | [notebook](HW1/L1_Air_Quality_Data_Preprocessing_Notebook_KernelKnights.ipynb) · [figures](RESULTS.md#hw1--data-cleaning) |
-| [HW2](HW2/) | AI methods shoot-out (Python) | 6-model leaderboard, tuning, cost-based alert, clustering, NumPy neural net, 24 h forecast, parallel search | Test year: RMSE **37.80 µg/m³**, alert recall **95.3 %**; forecast **12.1 %** better than persistence | [notebook](HW2/L2_Air_Quality_AI_Methods_Notebook_KernelKnights.ipynb) · [figures](RESULTS.md#hw2--ai-methods) |
+| [HW2](HW2/) | AI methods (Python) | Six models, tuning, alerts, clustering, NumPy neural network, forecasting and parallel search | Test year: RMSE **37.80 µg/m³** and alert recall **95.3%**. In chronological validation, the 24-hour forecast reduced RMSE by **12.1%** against persistence. | [notebook](HW2/L2_Air_Quality_AI_Methods_Notebook_KernelKnights.ipynb) · [figures](RESULTS.md#hw2--ai-methods) |
 | [HW3](HW3/) | Cholesky speed run (Julia) | Threaded, tiled, left-looking, mixed-precision, BLAS-tiled and recursive solvers; roofline | **231.4 GFLOP/s** at N = 4096 (Float64), faster than LAPACK there; all 37 checks passed | [notebook](HW3/AKT26_HW3_Kernel_Knights_Team1063.ipynb) · [56-row benchmark](HW3/bench_team1063.csv) |
 | [HW4](HW4/) | CUDA from zero to hero (C++/CUDA) | Coalesced GER kernel and shared-memory batched GEMM kernel, checked against cuBLAS | Batched GEMM **1.27×** faster than cuBLAS on an RTX 3090; 7/7 tests passed | [code](HW4/) · [GPU logs](HW4/gpu-results/) · [diff vs starter](docs/evidence/) |
 
-**Check everything in five seconds** (any Python 3.9+, no packages, no downloads):
+**Verify the archived results** with Python 3.9 or newer. This check uses only the standard library.
 
 ```
 python scripts/verify_results.py
 ```
 
-It confirms that the archived files are identical to our original submission, that every notebook ran top to bottom without errors, and that each number above appears in the saved outputs (`69 of 69 checks passed`).
+The verifier compares archived files against the submission checksums, checks the saved execution counts and error outputs, and looks up the reported metrics. The expected result is `69 of 69 checks passed`. To repeat the experiments, follow the manual below.
 
 **Rerun the experiments:** [REPRODUCE.md](REPRODUCE.md) is the step-by-step manual for Windows PowerShell and Linux. It covers the Python environment, data download, the Julia kernel, and the GPU run on a Slurm cluster, a local GPU or Google Colab, with the expected output of each step.
 
