@@ -1,0 +1,7 @@
+# Store every file exactly as written. This keeps the archived notebooks, logs and exports
+# byte-identical on Windows and Linux, so the hashes in SHA256SUMS stay valid after cloning.
+* -text
+*.sh text eol=lf
+*.sbatch text eol=lf
+*.csv.gz binary
+*.png binary

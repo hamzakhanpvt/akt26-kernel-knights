@@ -1,0 +1,16 @@
+# Python environment for HW1 and HW2 (Python 3.12 recommended; 3.11 to 3.13 should work).
+# scikit-learn 1.8.0 is the version printed by both original notebook runs.
+# pandas stays below 3.0: the saved outputs show pandas 2.x behaviour (text columns print as "object").
+# The other pins are a set we installed together in a clean Python 3.12.13 environment
+# on 17 December 2026; the exact NumPy/pandas builds of the original run were not recorded.
+scikit-learn==1.8.0
+pandas==2.3.3
+numpy==2.3.5
+scipy==1.18.1
+matplotlib==3.11.2
+joblib==1.6.0
+threadpoolctl==3.8.0
+jupyterlab==4.7.0
+ipykernel==7.4.0
+nbconvert==7.18.0
+nbformat==5.11.1

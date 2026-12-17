@@ -1,0 +1,11 @@
+GPU: NVIDIA GeForce RTX 3090 (compute capability 8.6)
+Matrix size: 17 x 17, batch size: 8
+FP32, column-major matrices, repeats: 100
+
+Implementation              Time (us)      GFLOP/s  Max batch fwd error
+-----------------------------------------------------------------------
+Custom kernel                   3.226       24.370         1.732291e-08
+cuBLAS Strided Batched          8.315        9.454         1.732291e-08
+
+TEST PASS
+Speedup (cuBLAS time / custom time): 2.578x

@@ -1,0 +1,35 @@
+# Python and Jupyter
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Downloaded raw data (fetch it again from UCI; see REPRODUCE.md)
+beijing-uci.zip
+*/beijing-uci.zip
+HW1/beijing_merged_team1063.csv.gz
+HW1/beijing_clean_team1063.csv.gz
+
+# Fresh reruns stay outside the archived results
+rerun/
+reruns/
+HW4/hw4-rerun-*.out
+
+# Compiled CUDA programs
+HW4/3-ger/ger
+HW4/4-gemm/gemm
+*.o
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private material that must never be published
+*certificate*
+*Certificate*
+*.pem
+*.key

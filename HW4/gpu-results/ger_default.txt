@@ -1,0 +1,10 @@
+Matrix: 4000 x 2000, alpha = 1.50, repeats = 100
+Matrix storage: column-major
+
+Implementation          Time (us)      GFLOP/s           Error Norm
+--------------------------------------------------------------------
+Custom kernel              80.735      198.179         4.440474e-08
+cuBLAS SGER                76.994      207.808         4.440474e-08
+
+TEST PASS
+Speedup (cuBLAS time / custom time): 0.954x
