@@ -15,7 +15,7 @@ This manual has three levels. Pick the one you need.
 | HW3 · Cholesky (Julia) | Julia 1.11 (≥ 1.9) + IJulia + Jupyter | 8 cores recommended | 10–40 min | Julia packages |
 | HW4 · CUDA | CUDA Toolkit (`nvcc`, cuBLAS), `make` | NVIDIA GPU (Linux, Slurm or Colab) | < 2 min | – |
 
-Contents: [Level 2](#level-2--verify-in-five-seconds) · [Get the code](#get-the-code) · [Python setup](#python-setup-hw1-and-hw2) · [Raw data](#raw-data-uci-beijing-multi-site-air-quality) · [Safe working copy](#make-a-safe-working-copy) · [HW1](#hw1--data-cleaning-python) · [HW2](#hw2--ai-methods-python) · [HW3](#hw3--cholesky-speed-run-julia) · [HW4](#hw4--cuda-kernels-gpu) · [Headless runs](#running-notebooks-without-the-browser) · [If a rerun differs](#if-a-rerun-differs) · [Fixed settings](#fixed-settings-and-seeds) · [Troubleshooting](#troubleshooting) · [Verification record](#verification-record)
+Contents: [Level 2](#level-2--verify-in-five-seconds) · [Full replication checklist](#full-replication-checklist) · [Before you start](#before-you-start-what-to-install) · [Get the code](#get-the-code) · [Python setup](#python-setup-hw1-and-hw2) · [Raw data](#raw-data-uci-beijing-multi-site-air-quality) · [Safe working copy](#make-a-safe-working-copy) · [HW1](#hw1--data-cleaning-python) · [HW2](#hw2--ai-methods-python) · [HW3](#hw3--cholesky-speed-run-julia) · [HW4](#hw4--cuda-kernels-gpu) · [Compare with ours](#compare-your-rerun-with-ours) · [Headless runs](#running-notebooks-without-the-browser) · [If a rerun differs](#if-a-rerun-differs) · [Fixed settings](#fixed-settings-and-seeds) · [Troubleshooting](#troubleshooting) · [Verification record](#verification-record)
 
 ---
 
@@ -35,6 +35,43 @@ Expected last line: `69 of 69 checks passed.` The script checks:
 - the HW2 input file (315,648 rows, 307,917 labels, 12 stations, no PM10, recorded hash),
 - that the HW3 JSON and CSV agree on all 56 rows and all 37 checks passed,
 - that all seven HW4 logs say `TEST PASS` with the timings in the README.
+
+---
+
+## Full replication checklist
+
+Follow these in order. Each line links to the detailed section. You can stop after any homework; the four are independent.
+
+| # | Step | Command (Windows PowerShell, from the repository root) | Done when you see |
+|---:|---|---|---|
+| 1 | [Install the tools](#before-you-start-what-to-install) you need | – | `py -3.12 --version` (and `julia --version` for HW3) |
+| 2 | [Get the code](#get-the-code) | `git clone https://github.com/hamzakhanpvt/akt26-kernel-knights.git` | the folder `akt26-kernel-knights` |
+| 3 | [Verify the archive](#level-2--verify-in-five-seconds) | `py scripts\verify_results.py` | `69 of 69 checks passed.` |
+| 4 | [Create the Python environment](#python-setup-hw1-and-hw2) | `py -3.12 -m venv .venv` then `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` | `1.8.0 2.3.3` |
+| 5 | [Make a working copy](#make-a-safe-working-copy) | `.\.venv\Scripts\python.exe scripts\prepare_rerun.py --name myrun` | `Working copy ready: reruns/myrun` |
+| 6 | [Run HW1](#hw1--data-cleaning-python) in Jupyter | `.\.venv\Scripts\python.exe -m jupyter lab` → Restart Kernel and Run All | `✓ ready to submit` in the last cell |
+| 7 | [Run HW2](#hw2--ai-methods-python) in Jupyter | same Jupyter window | model card in `In [20]` |
+| 8 | [Register the Julia kernel and run HW3](#hw3--cholesky-speed-run-julia) | `installkernel(...)` once, then Run All | 37 ✅ and `results_team1063.json` written |
+| 9 | [Compare your reruns with ours](#compare-your-rerun-with-ours) | `.\.venv\Scripts\python.exe scripts\check_rerun.py reruns\myrun` | `Summary: 0 failed, 0 different` |
+| 10 | [Run HW4 on a GPU](#hw4--cuda-kernels-gpu) (cluster, Linux PC or Colab) | `cd HW4` then `bash run_tests.sh` | `7 of 7 runs reported TEST PASS` |
+| 11 | [Compare the HW4 logs](#compare-your-rerun-with-ours) | `python scripts/check_rerun.py --hw4 HW4/rerun` | every correctness line `MATCH` |
+
+**Windows and Linux commands.** The commands in this manual are written for Windows PowerShell. On Linux or macOS, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`, `py -3.12` with `python3.12`, `py` with `python3`, and `\` in paths with `/`. HW4 commands are always Bash (Linux), because CUDA runs there.
+
+---
+
+## Before you start: what to install
+
+| Needed for | Software | How to install (Windows) | Check |
+|---|---|---|---|
+| Steps 3–9 | **Python 3.12** (64-bit) | `winget install --id Python.Python.3.12 -e`, or the installer from [python.org](https://www.python.org/downloads/) with **"Add python.exe to PATH"** ticked | `py -3.12 --version` → `Python 3.12.x` |
+| Step 2 (optional) | **Git** | `winget install --id Git.Git -e` (or use **Code → Download ZIP** instead) | `git --version` |
+| HW3 only | **Julia 1.11** via juliaup | `winget install --id Julialang.Juliaup -e`, then (new terminal) `juliaup add 1.11.7` and `juliaup default 1.11.7` | `julia --version` → `julia version 1.11.7` |
+| HW4 only | NVIDIA GPU + CUDA Toolkit + `make` | Use a Linux GPU machine, a Slurm cluster, or Google Colab (all described in the HW4 section) | `nvidia-smi` and `nvcc --version` |
+
+Open a **new** PowerShell window after each installation, so the new commands are found. Disk space: about 1.5 GB for the Python environment, 0.5 GB for Julia, and a few MB for data and results.
+
+Python 3.13 and 3.14 can also install `requirements.txt` (we tested 3.14.6), but **3.12 is the version of the original runs**, so use it when you want to match our numbers exactly.
 
 ---
 
@@ -117,24 +154,32 @@ This creates `reruns/myrun/HW1`, `HW2` (with a copy of the archived HW2 input) a
 
 **What to check (compare with the archived notebook or [RESULTS.md](RESULTS.md#hw1--data-cleaning)):**
 
-| Cell | Expected |
+Run time: 5–15 minutes. Cells finish one after another; a cell is still running while its `[*]` marker shows.
+
+| Cell | Expected (as printed) |
 |---|---|
 | `In [1]` | `Team 1063 · KernelKnights · merge seed 2063 · scikit-learn 1.8.0` |
 | `In [2]` | `Loaded 420,768 original records from UCI dataset 501.` |
 | `In [4]` | `merged export: 317,970 rows` |
-| `In [16]` | 2,322 extra serial-key rows, 710 conflicting duplicate groups, Dongsi 2015 with +8 h (8,803 rows) |
-| `In [18]` | 315,648 unique station-hours across 12 stations |
-| `In [22]` | Naive 37.275 / 22.334 / 0.795 and Cleaned 36.987 / 22.233 / 0.798 on 97,979 rows |
+| `In [16]` | `710 duplicate groups`; in the issue table `Extra rows by station + serial` = `2322`; clock table: Dongsi, 2015, offset 8.0 h, 8803 rows |
+| `In [18]` | stage table, row `After basic repair`: 315648 rows, 12 stations |
+| `In [22]` | `Naive    37.275  22.334  0.795` and `Cleaned  36.987  22.233  0.798` |
 | `In [24]` | `Wrote beijing_clean_team1063.csv.gz with 315,648 rows` and `differ on 21,642 station-hours` |
-| `In [25]` | `✓ ready to submit` |
+| `In [25]` | `… 97,979 common test rows · 315,648 exported rows` and `✓ ready to submit` |
 
-Counts should match exactly. Model scores should match to the printed precision with scikit-learn 1.8.0; another version may change the last digits. Timings (the parallel bonus) depend on your CPU.
+Counts should match exactly. Model scores should match to the printed precision with scikit-learn 1.8.0; another version may change the last digits. Timings (the parallel bonus in `In [23]`) depend on your CPU. You do not need to compare these by eye: step 6 below does it.
 
 5. **Check the export against the archived HW2 input:**
    ```powershell
    .\.venv\Scripts\python.exe scripts/compare_export.py reruns/myrun/HW1/beijing_clean_team1063.csv.gz
    ```
    Expected: `IDENTICAL: the rerun reproduced the archived HW2 input byte for byte.` If it reports differences, read [If a rerun differs](#if-a-rerun-differs).
+
+6. **Compare every HW1 result with ours automatically:**
+   ```powershell
+   .\.venv\Scripts\python.exe scripts/check_rerun.py reruns/myrun
+   ```
+   Every HW1 line should say `MATCH`. HW2 and HW3 show `not run` until you have run them. See [Compare your rerun with ours](#compare-your-rerun-with-ours).
 
 **Two sets of label flags.** Tasks 5–6 of HW1 use the label exclusions from our HW1 audit (286,871 usable labels). The export deliberately keeps the earlier exclusion flags already used for HW2 (307,917 labels), so that HW2 stays reproducible. The two differ on 21,642 station-hours, as printed in `In [24]`. This is intended and documented, not a bug.
 
@@ -162,6 +207,8 @@ Counts should match exactly. Model scores should match to the printed precision 
 | `In [20]` | Model card filled in |
 | `In [21]` | Speed-up table for 1, 2, 4 workers with the same best RMSE (42.639) |
 
+4. **Compare with ours:** `.\.venv\Scripts\python.exe scripts/check_rerun.py reruns/myrun`. Every HW2 line should say `MATCH`; the 4-worker search time is shown as `info` because it depends on your CPU.
+
 Rule we followed: the test year is touched only in Task 6. If you change anything, change it before Task 6 and rerun the whole notebook, not just the last cells.
 
 ---
@@ -181,14 +228,29 @@ using IJulia
 installkernel("Julia (8 threads)", env=Dict("JULIA_NUM_THREADS"=>"8", "CHOL_QUICK"=>"0", "OPENBLAS_NUM_THREADS"=>"8"))
 ```
 
-If your machine has fewer than 8 cores, use that number in both places. The checks still pass, but timings and speed-ups will differ. The notebook uses only Julia's standard libraries (Plots.jl is optional; without it the notebook draws its own SVG charts).
+The first `Pkg.add` downloads packages and can take a few minutes. `installkernel` prints the folder where it saved the kernel. If your machine has fewer than 8 cores, use that number in both places. The checks still pass, but timings and speed-ups will differ. The notebook needs only Julia's standard libraries (Plots.jl is optional; without it the notebook draws its own SVG charts), so no other package has to be installed.
 
-**3. Run.** Start Jupyter from the Python environment above (`.\.venv\Scripts\python.exe -m jupyter lab`), open `reruns/myrun/HW3/AKT26_HW3_Kernel_Knights_Team1063.ipynb`, and choose the kernel **Julia (8 threads)**. Before running, check that the first cell will print `Julia threads: 8 | BLAS threads: 8` and `QUICK = false`. Then **Restart Kernel and Run All Cells** (10–40 minutes) and save. The last cell writes `results_team1063.json` and `bench_team1063.csv` into the same folder, so keep the notebook and both exports from the **same** run together.
+*Optional quick test first (about 3 minutes).* The notebook has a QUICK mode with small matrices, meant for checking that everything works before the full run. Register a second kernel for it:
+
+```julia
+installkernel("Julia (8 threads, quick)", env=Dict("JULIA_NUM_THREADS"=>"8", "CHOL_QUICK"=>"1", "OPENBLAS_NUM_THREADS"=>"8"))
+```
+
+Run the notebook once with **Julia (8 threads, quick)**: every check should print ✅ (the first cell then prints `QUICK = true`). Close it **without saving** (or use a separate working copy), then do the full run below with the normal kernel. Only the full run is comparable with ours.
+
+**3. Run.**
+1. Start Jupyter from the Python environment above: `.\.venv\Scripts\python.exe -m jupyter lab`.
+2. Open `reruns/myrun/HW3/AKT26_HW3_Kernel_Knights_Team1063.ipynb`.
+3. Choose the kernel **Julia (8 threads)** (top right of the notebook, or **Kernel → Change Kernel**). The notebook was saved with Julia 1.11; with another Julia version, Jupyter asks you to select a kernel, so pick **Julia (8 threads)**.
+4. **Kernel → Restart Kernel and Run All Cells**. Allow 10–40 minutes; Chapter 6 (the benchmark sweep) takes the longest.
+5. Check the first cell's output: `Julia 1.11.7 | Julia threads: 8 | BLAS threads: 8` and `N = 1024 | sizes = [256, 512, 1024, 2048, 4096] | QUICK = false`.
+6. Save (**Ctrl + S**). The last cell writes `results_team1063.json` and `bench_team1063.csv` into the same folder, so keep the notebook and both exports from the **same** run together.
 
 **What to check:**
 - Every `CHECK` cell prints ✅ (37 checks, 42/42 points). Correctness should reproduce on any machine.
 - Every benchmark row passes the backward-error test (η ≤ 10·N·ε).
 - Compare the *patterns*, not the exact times: the tiled versions beat the loops by a wide margin, the best tile size is in the middle of the sweep, mixed-precision refinement recovers Float64 accuracy, and the fastest implementation depends on N and precision. Absolute GFLOP/s depend on your CPU.
+- Automatic comparison: `.\.venv\Scripts\python.exe scripts/check_rerun.py reruns/myrun`. All HW3 correctness lines should say `MATCH`; times are shown as `info`.
 
 **About our original run.** It ran on the AI assistant's cloud machine (Intel Xeon Platinum 8573C). The hosted Jupyter kernel could not start there (a ZeroMQ restriction), so a fresh Julia process ran the cells in order and the outputs were captured into the notebook. On a normal machine, the steps above run it through Jupyter directly.
 
@@ -221,6 +283,14 @@ bash run_tests.sh
 exit                        # release the GPU when done
 ```
 
+**If the cluster cannot reach GitHub** (`git clone` fails or hangs on the login node), copy the folder from your own computer instead. In PowerShell on your computer, from the folder that contains `akt26-kernel-knights`:
+
+```powershell
+scp -r akt26-kernel-knights <username>@<cluster-login-address>:~/
+```
+
+Then continue on the cluster with `cd ~/akt26-kernel-knights/HW4`.
+
 Or, as a batch job: `sbatch hw4_rerun.sbatch`, then `squeue -u $USER` to watch it and `cat hw4-rerun-<jobid>.out` to read the result. Edit the `--partition` line first if your cluster uses a different name.
 
 ### Option B · A Linux machine with an NVIDIA GPU
@@ -239,6 +309,8 @@ Choose **Runtime → Change runtime type → GPU**, then in one cell:
 !git clone https://github.com/hamzakhanpvt/akt26-kernel-knights.git
 %cd akt26-kernel-knights/HW4
 !bash run_tests.sh
+%cd ..
+!python3 scripts/check_rerun.py --hw4 HW4/rerun
 ```
 
 ### Manual commands (equivalent to the script)
@@ -255,14 +327,41 @@ make -C 3-ger sm=86 && make -C 4-gemm sm=86      # use your GPU's value (8.6 -> 
 ./4-gemm/gemm 32 8
 ```
 
-**What to check:** every run prints `TEST PASS` (the custom and cuBLAS results are both within 10⁻⁶ of the CPU reference). The timings depend on the GPU, driver, clocks and load. On a different GPU, check whether the same pattern holds (cuBLAS close to or ahead of us on the large GER, our kernel ahead on the small batched GEMM). To compare with our logs:
+**What to check:** every run prints `TEST PASS` (the custom and cuBLAS results are both within 10⁻⁶ of the CPU reference). The timings depend on the GPU, driver, clocks and load. On a different GPU, check whether the same pattern holds (cuBLAS close to or ahead of us on the large GER, our kernel ahead on the small batched GEMM). To compare with our logs automatically, from the repository root (any Python 3.9+; on the cluster `python3` usually works):
 
 ```bash
-grep -H '^TEST' rerun/*.txt
-diff <(grep -A3 Implementation gpu-results/gemm_default.txt) <(grep -A3 Implementation rerun/gemm_default.txt)
+cd ..                                            # back to the repository root
+python3 scripts/check_rerun.py --hw4 HW4/rerun
 ```
 
+All seven correctness lines should say `MATCH`; your GPU and its timings are listed next to ours as `info`. To view the raw lines instead: `grep -H '^TEST' HW4/rerun/*.txt`.
+
 If you rerun on the same RTX 3090 setup, add the new logs in a separate commit (for example `HW4/rerun-2026-12-xx/`) and keep `gpu-results/` as the original record.
+
+---
+
+## Compare your rerun with ours
+
+`scripts/check_rerun.py` reads the outputs saved in your rerun and compares them, item by item, with our archived run. It needs only Python 3.9+.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_rerun.py reruns/myrun                  # HW1, HW2, HW3
+python3 scripts/check_rerun.py --hw4 HW4/rerun                                  # HW4 (on the GPU machine)
+```
+
+Each line starts with one of:
+
+| Status | Meaning |
+|---|---|
+| `MATCH` | Your rerun printed the same value as our archived run. |
+| `DIFFERENT` | The notebook ran, but printed another value (yours is shown next to ours). See [If a rerun differs](#if-a-rerun-differs). |
+| `FAIL` | A correctness condition failed: an error in a cell, a failed self-check, or `TEST FAIL`. |
+| `info` | Machine-dependent values (timings, GPU, Julia version), shown side by side but not compared. |
+| `not run` | That homework was not found in the folder you gave. |
+
+It ends with `Summary: N failed, M different`, and the exit code is non-zero if anything failed. Remember to **save** each notebook (Ctrl + S) before running the comparison, because it reads the saved file.
+
+What it compares: HW1 record counts, both pipelines' RMSE/MAE/R², the export file's hash, and the submission check; HW2 label count, leaderboard and tuned RMSE, alert threshold, test-year scores and alert precision/recall, and the forecast improvement; HW3 the full-run flag, all 37 self-checks in the notebook and in the JSON export, and the backward-error test for every benchmark row; HW4 the `TEST PASS` result of all seven runs.
 
 ---
 
@@ -308,6 +407,8 @@ From a working-copy folder, using the project environment. The notebook runs in 
 
 | Problem | Fix |
 |---|---|
+| `No suitable Python runtime found` after `py -3.12` | Python 3.12 is not installed. `py --list` shows what is. Install it with `winget install --id Python.Python.3.12 -e`, open a new PowerShell, and try again. |
+| **Julia (8 threads)** does not appear in Jupyter | Restart Jupyter after `installkernel`. `.\.venv\Scripts\python.exe -m jupyter kernelspec list` should list a `julia-…` kernel; if not, repeat step 2 of HW3. |
 | `py` is not recognised | Install Python 3.12 from python.org (tick "Add python.exe to PATH") or use `python` instead of `py -3.12`. |
 | `pip install` fails building a package | Check the virtual environment’s Python version. Recreate it with Python 3.12 if needed, upgrade pip and install `requirements.txt` again. |
 | HW1/HW2 stop at `urlopen` | Download the UCI archive manually and place it as `beijing-uci.zip` next to the notebook. |
@@ -334,6 +435,9 @@ What was tested while preparing this repository, on 17 December 2026, in a fresh
 | HW4 `ger.cu` and `gemm.cu` with the unmodified makefiles, `sm=86` | Compiled without warnings using `nvcc` 13.0.88 (no GPU available, so not run there) |
 | `HW4/run_tests.sh` | Build, logging, failure and all-pass paths exercised with stand-in tools |
 | `scripts/prepare_rerun.py`, `scripts/compare_export.py` | Tested on copies, including a deliberately modified export |
+| `scripts/check_rerun.py` (added 20 December 2026) | All `MATCH` on a copy of the archived runs; on a deliberately damaged copy it flagged all six injected faults (changed RMSE, missing export, error output, failed notebook check, failed JSON check, `TEST FAIL`) and exited with an error |
+| `pip install -r requirements.txt` with Python 3.14.6 (20 December 2026) | Installed and imported (scikit-learn 1.8.0, pandas 2.3.3, NumPy 2.3.5, SciPy 1.18.1) |
+| Every "Expected" value quoted in this manual | Checked against the saved notebook outputs (20 December 2026) |
 | Full reruns of HW1, HW2, HW3 and HW4 | **Not yet repeated for this repository.** The original runs are the archived ones; see each folder's README for when and where they ran. |
 
 Reruns made after publication will be added to this table with their date, machine and outcome.

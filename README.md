@@ -20,7 +20,7 @@ python scripts/verify_results.py
 
 The verifier compares archived files against the submission checksums, checks the saved execution counts and error outputs, and looks up the reported metrics. The expected result is `69 of 69 checks passed`. To repeat the experiments, follow the manual below.
 
-**Rerun the experiments:** [REPRODUCE.md](REPRODUCE.md) is the step-by-step manual for Windows PowerShell and Linux. It covers the Python environment, data download, the Julia kernel, and the GPU run on a Slurm cluster, a local GPU or Google Colab, with the expected output of each step.
+**Rerun the experiments:** [REPRODUCE.md](REPRODUCE.md) is the step-by-step manual for Windows PowerShell and Linux. It covers the Python environment, data download, the Julia kernel, and the GPU run on a Slurm cluster, a local GPU or Google Colab, with the expected output of each step. After a rerun, `scripts/check_rerun.py` compares your results with ours line by line and marks each one `MATCH`, `DIFFERENT` or `FAIL`.
 
 ---
 
@@ -97,7 +97,7 @@ The exact changes against the starter repository are in [`docs/evidence/`](docs/
 │   ├── evidence/        our CUDA changes as diffs against the starter code
 │   └── notebook-cell-map.md   which notebook cells were supplied and which we wrote
 └── scripts/             verify_results.py, extract_figures.py, notebook_cell_map.py,
-                         prepare_rerun.py, compare_export.py
+                         prepare_rerun.py, compare_export.py, check_rerun.py
 ```
 
 The notebooks, data export, benchmark exports and GPU logs are exactly as submitted (checked by `SHA256SUMS`). Everything else was added to explain and verify them.
